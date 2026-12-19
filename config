@@ -1,2 +1,13 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/Sparsshsoni15/FSD-Workshop-1.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
 [branch "main"]
-	gk-last-accessed = 2026-10-06T09:31:51.303Z
+	remote = origin
+	merge = refs/heads/main

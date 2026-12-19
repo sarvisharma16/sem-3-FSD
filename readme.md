@@ -1,55 +1,29 @@
-# merge-descriptors
+# saslprep
 
-> Merge objects using their property descriptors
+_Note: This is a fork of the original [`saslprep`](https://www.npmjs.com/package/saslprep) npm package
+and provides equivalent functionality._
 
-## Install
+Stringprep Profile for User Names and Passwords, [rfc4013](https://tools.ietf.org/html/rfc4013)
 
-```sh
-npm install merge-descriptors
-```
-
-## Usage
+### Usage
 
 ```js
-import mergeDescriptors from 'merge-descriptors';
+const saslprep = require('@mongodb-js/saslprep');
 
-const thing = {
-	get name() {
-		return 'John'
-	}
-}
-
-const animal = {};
-
-mergeDescriptors(animal, thing);
-
-console.log(animal.name);
-//=> 'John'
+saslprep('password\u00AD'); // password
+saslprep('password\u0007'); // Error: prohibited character
 ```
 
-## API
+### API
 
-### merge(destination, source, overwrite?)
+##### `saslprep(input: String, opts: Options): String`
 
-Merges "own" properties from a source to a destination object, including non-enumerable and accessor-defined properties. It retains original values and descriptors, ensuring the destination receives a complete and accurate copy of the source's properties.
+Normalize user name or password.
 
-Returns the modified destination object.
+##### `Options.allowUnassigned: bool`
 
-#### destination
+A special behavior for unassigned code points, see https://tools.ietf.org/html/rfc4013#section-2.5. Disabled by default.
 
-Type: `object`
+## License
 
-The object to receive properties.
-
-#### source
-
-Type: `object`
-
-The object providing properties.
-
-#### overwrite
-
-Type: `boolean`\
-Default: `true`
-
-A boolean to control overwriting of existing properties.
+MIT, 2017-2019 (c) Dmitriy Tsvettsikh
