@@ -1,3 +1,3 @@
-declare function hasNativeSymbols(): boolean;
+declare const Object: ObjectConstructor;
 
-export = hasNativeSymbols;
+export = Object;
